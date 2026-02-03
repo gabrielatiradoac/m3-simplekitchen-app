@@ -1,0 +1,23 @@
+extends layout
+
+block content
+  h1 simple kitchen signup
+  p sign up to get recipes + updates
+
+  //- show validation errors (if any)
+  if errors && errors.length
+    ul
+      each e in errors
+        li= e.msg
+
+  form(action="/register" method="POST")
+    label(for="name") name
+    input#name(type="text" name="name" value=(data && data.name) ? data.name : "")
+
+    label(for="email") email
+    input#email(type="email" name="email" value=(data && data.email) ? data.email : "")
+
+    label(for="phone") phone
+    input#phone(type="text" name="phone" value=(data && data.phone) ? data.phone : "")
+
+    button(type="submit") submit
