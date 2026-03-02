@@ -20,4 +20,11 @@ block content
     label(for="phone") phone
     input#phone(type="text" name="phone" value=(data && data.phone) ? data.phone : "")
 
+    //- NEW fields for Day 3
+    label(for="username") username
+    input#username(type="text" name="username" value=(data && data.username) ? data.username : "")
+
+    label(for="password") password
+    input#password(type="password" name="password" value="")
+
     button(type="submit") submit

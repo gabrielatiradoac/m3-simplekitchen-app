@@ -6,8 +6,21 @@ block content
   if !registrants || registrants.length === 0
     p no registrants yet.
   else
-    ul
-      each r in registrants
-        li #{r.name} | #{r.email} | #{r.phone}
+    table(border="1" cellpadding="6")
+      thead
+        tr
+          th name
+          th email
+          th phone
+          th username
+          th password (hashed)
+      tbody
+        each r in registrants
+          tr
+            td= r.name
+            td= r.email
+            td= r.phone
+            td= r.username
+            td= r.password
 
   a(href="/") home
